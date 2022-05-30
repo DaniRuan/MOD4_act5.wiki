@@ -7,7 +7,7 @@ Este reporte describe un programa en python, con el que se puede jugar en la ras
 
 **Código de la animación**
 
-Para este programa, se importaron las librerías correspondientes para utilizar sonidos y las imágenes, se creó una función para cargar las imágenes y se crearon clases para los dos objetos del juego, en este caso el fantasma y el pacman. Para sus movimientos se crearon funciones, donde una era para que el fantasma se moviera en todas las direcciones, otra para el movimiento del pacman y otra para rotar el fantasma cuando el pacman lo atrapa
+Para este programa, se importaron las librerías correspondientes para utilizar sonidos y las imágenes, se creó una función para cargar las imágenes y se crearon clases para los dos objetos del juego, en este caso el fantasma y el pacman. Para sus movimientos se crearon funciones, donde una era para que el fantasma se moviera en todas las direcciones, otra para el movimiento del pacman y otra para rotar el fantasma cuando el pacman lo atrapa.
 
 ```Py
 import os, pygame
@@ -64,8 +64,8 @@ class Pacman(pygame.sprite.Sprite):
 
 
 class Ghost(pygame.sprite.Sprite):
-    """moves a monkey critter across the screen. it can spin the
-       monkey when it is punched."""
+    """moves the ghost critter across the screen. it can spin the
+       ghost when it is punched."""
     def __init__(self):
         pygame.sprite.Sprite.__init__(self) #call Sprite intializer
         self.image, self.rect = load_image('ghost.bmp', -1)
@@ -79,15 +79,19 @@ class Ghost(pygame.sprite.Sprite):
         self.dizzy = 0
 
     def update(self):
-        "walk or spin, depending on the monkeys state"
+        "walk or spin, depending on the ghost state"
         if self.dizzy:
             self._spin()
         else:
             self._walk()
 
     def _walk(self):
-        "move the monkey across the screen, and turn at the ends"
+        "move the ghost across the screen, and turn at the ends"
         newpos = self.rect.move((self.move, self.direccion))
+```
+Para realizar que el objeto se mueva por toda la pantalla se utilizó la función Self.top, self.bottom, self.right, self.move y self.left, dichas funciones se implementaron con condiciones y valores que delimitaban los contornos de la pantalla y de esta manera el objeto rebotara en las esquinas.
+
+```Py
 
         if  self.rect.top < self.area.top or \
             self.rect.bottom > self.area.bottom or \
@@ -122,7 +126,7 @@ class Ghost(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(center=center)
 
     def punched(self):
-        "this will cause the monkey to start spinning"
+        "this will cause the ghost to start spinning"
         if not self.dizzy:
             self.dizzy = 1
             self.original = self.image
@@ -201,6 +205,7 @@ if __name__ == '__main__':
 ```
 
 **Código del ícono en el escritorio**
+
 Para mostrar el ícono en el escritorio se implemento el siguiente fragmento de código con la dirección donde se encontraba el programa y los componentes, es decir, las imágenes y sonidos.
 
 ```Py
@@ -228,4 +233,6 @@ Se creó el ícono con una imagen de control de videojuego y se probó en raspbi
 Ejecución en video:
 https://drive.google.com/file/d/1Dq45DhED3Peb1bdHDnbsnBJVB6w3hYwx/view?usp=sharing
 
+**Conclusión**
+Programar estas funciones e implementar las librerías de esta actividad, me ayudaron a conocer más aplicaciones útiles con el lenguaje de Python, en especial considero que la implementación del ícono en el escritorio es una herramienta útil y práctica.
 
