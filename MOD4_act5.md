@@ -157,7 +157,10 @@ def main():
 #Display The Background
     screen.blit(background, (0, 0))
     pygame.display.flip()
+```
+Se importaron los audios con terminación .wav para preparar los objetos del juego, el pacman y el fantasma.
 
+```Py
 #Prepare Game Objects
     clock = pygame.time.Clock()
     whiff_sound = pygame.mixer.Sound('gunshot.wav')
