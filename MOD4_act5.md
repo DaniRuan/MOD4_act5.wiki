@@ -89,7 +89,7 @@ class Ghost(pygame.sprite.Sprite):
         "move the ghost across the screen, and turn at the ends"
         newpos = self.rect.move((self.move, self.direccion))
 ```
-Para realizar que el objeto se mueva por toda la pantalla se utilizó la función Self.top, self.bottom, self.right, self.move y self.left, dichas funciones se implementaron con condiciones y valores que delimitaban los contornos de la pantalla y de esta manera el objeto rebotara en las esquinas.
+Para realizar que el objeto se mueva por toda la pantalla se utilizó la función Self.top, self.bottom, self.right, self.move, self.left, self. rect. self.area, self.direccion y self.image, dichas funciones se implementaron con condiciones y valores que delimitaban los contornos de la pantalla y de esta manera el objeto rebotara en las esquinas con números random de dirección.
 
 ```Py
 
@@ -228,14 +228,17 @@ python MOD4_Act_5.py
 ```
 
 **Resultados en Raspberry**
+
 Se creó el ícono con una imagen de control de videojuego y se probó en raspbian
 
 ![2022-05-30-142659_1920x1080_scrot](https://user-images.githubusercontent.com/93226207/171023290-9190a7af-a836-4095-8743-547e86c36a94.png)
 ![2022-05-30-142617_1920x1080_scrot](https://user-images.githubusercontent.com/93226207/171023325-94e00e88-6a0a-4a18-b26b-2bc888c65dc2.png)
 
-Ejecución en video:
+**Ejecución en video:**
+
 https://drive.google.com/file/d/1Dq45DhED3Peb1bdHDnbsnBJVB6w3hYwx/view?usp=sharing
 
 **Conclusión**
+
 Programar estas funciones e implementar las librerías de esta actividad, me ayudaron a conocer más aplicaciones útiles con el lenguaje de Python, en especial considero que la implementación del ícono en el escritorio es una herramienta útil y práctica.
 
